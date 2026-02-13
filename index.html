@@ -38,12 +38,12 @@ button:hover{transform:scale(1.1);box-shadow:0 0 30px #ff80bf}
 <div class="card" id="app" style="display:none"></div>
 <div class="admin" onclick="adminLogin()">🔐 لوحة التحكم</div>
 <audio id="music" loop>
-<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8b05c6a8c.mp3">
+<source src="https://cdn.pixabay.com/download/audio/2023/07/03/audio_8fcb5f2b6d.mp3?filename=romantic-piano-14669.mp3">
 </audio>
 <script>
 const questions=["شو أول شي عجبك فيني؟ 😏","امتى حسّيتي إنك وقعتي بحبي؟ 💘","قديش بتحبيني من 1 لـ 10؟ 😍","شو أكتر شي بتحبيه فيني؟ 🥺","شو حلمك معنا بالمستقبل؟ 💍"];
 let step=0;let answers=[];
-function start(){document.getElementById('intro').style.display='none';document.getElementById('app').style.display='block';document.getElementById('music').play();render();}
+function start(){document.getElementById('intro').style.display='none';document.getElementById('app').style.display='block';let audio=document.getElementById('music');audio.volume=0.3;let playPromise=audio.play();if(playPromise!==undefined){playPromise.catch(()=>{document.body.addEventListener('click',()=>audio.play(),{once:true});});}render();}
 function render(){const app=document.getElementById('app');const percent=(step/(questions.length+1))*100;if(step<questions.length){app.innerHTML=`<div class="progress"><div style="width:${percent}%"></div></div><h2>${questions[step]}</h2><textarea id="answer" placeholder="اكتبي جوابك يا نيفا 💕"></textarea><button onclick="next()">التالي ➜</button>`;}else if(step===questions.length){app.innerHTML=`<h2>نيفا، بتحبيني؟ ❤️</h2><button onclick="loveChoice('yes')">أه</button> <button onclick="loveChoice('no')">لا</button>`;}else{saveAnswers();let msg=generateLoveMessage();app.innerHTML=`<h2>خلصتِ الأسئلة يا نيفا 💖</h2><p>انحفظت إجاباتك بسرّية 😌🌹</p><div style="font-size:26px;color:#ff4da6;text-shadow:0 0 10px #ff80bf;margin:15px 0;">${msg}</div><div class="heartBeat">💗</div><button onclick="location.reload()">إعادة</button>`;}}
 function next(){const val=document.getElementById('answer').value.trim();if(!val)return alert('لازم تكتبي جواب 😡❤️');answers.push(val);step++;render();}
 function loveChoice(choice){const btns=Array.from(document.querySelectorAll('#app button'));btns.forEach(b=>b.style.display='none');if(choice==='yes'){answers.push('أه');document.getElementById('app').innerHTML+=`<p style="font-size:22px;color:#ff4da6;margin-top:20px;">أنا بعشقك وما بعيش من دونك 😍</p>`;}else{answers.push('لا');document.getElementById('app').innerHTML+=`<p style="font-size:22px;color:#ff4da6;margin-top:20px;">أنا بحبك 💖</p>`;}step++;setTimeout(render,1500);}
